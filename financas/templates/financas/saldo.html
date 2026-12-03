@@ -1,0 +1,24 @@
+{% extends 'financas/base.html' %}
+{% load format_br %}
+
+{% block title %}Meu Saldo{% endblock %}
+
+{% block content %}
+    <h2>Meu Saldo</h2>
+    <div class="resumo">
+        <div class="box">
+            <h3>Saldo Atual - até hoje</h3>
+            <div class="valor-atual">R$ {{ saldo_atual|brl }}</div>
+            <small>Receitas R$ {{ total_receitas_atual|brl }} - Despesas R$ {{ total_despesas_atual|brl }}</small>
+        </div>
+        <div class="box">
+            <h3>Saldo Previsto - com o futuro</h3>
+            <div class="valor-previsto">R$ {{ saldo_previsto|brl }}</div>
+            <small>Receitas R$ {{ total_receitas_previsto|brl }} - Despesas R$ {{ total_despesas_previsto|brl }}</small>
+        </div>
+    </div>
+
+    <a href="{% url 'listar_agendamentos' %}">📅 Ver Agendamentos</a>
+    <br>
+    <a href="{% url 'home' %}">🏠 Voltar pra tela inicial</a>
+{% endblock %}

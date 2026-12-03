@@ -1,0 +1,62 @@
+{% extends 'financas/base.html' %}
+{% load format_br %}
+
+{% block title %}Relatório{% endblock %}
+
+{% block content %}
+    <h1>📊 Relatório</h1>
+
+    <div class="resumo">
+        <div class="box receita">
+            <strong>Receitas</strong><br>
+            R$ {{ total_receitas|brl }}
+        </div>
+        <div class="box despesa">
+            <strong>Despesas</strong><br>
+            R$ {{ total_despesas|brl }}
+        </div>
+        <div class="box saldo">
+            <strong>Saldo</strong><br>
+            R$ {{ saldo|brl }}
+        </div>
+    </div>
+
+    <form method="post" id="form-excluir">
+        {% csrf_token %}
+        <button type="submit" name="excluir_selecionadas" onclick="return confirm('Excluir as selecionadas?')">Excluir selecionadas</button>
+
+        <table>
+            <tr>
+                <th><input type="checkbox" id="selecionar-todas"></th>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th>Tipo</th>
+                <th>Ações</th>
+            </tr>
+            {% for t in transacoes %}
+            <tr>
+                <td><input type="checkbox" name="selecionadas" value="{{ t.id }}"></td>
+                <td>{{ t.data|date:"d/m/Y" }}</td>
+                <td>{{ t.descricao }}</td>
+                <td class="{% if t.tipo|lower == 'receita' %}valor-receita{% else %}valor-despesa{% endif %}">R$ {{ t.valor|brl }}</td>
+                <td>{{ t.tipo }}</td>
+                <td>
+                    <a class="btn-editar" href="{% url 'editar_transacao' t.id %}">Editar</a>
+                    <a class="btn-excluir" href="{% url 'excluir_transacao' t.id %}">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+
+    <script>
+        document.getElementById('selecionar-todas').addEventListener('change', function() {
+            document.querySelectorAll('input[name="selecionadas"]').forEach(cb => cb.checked = this.checked);
+        });
+    </script>
+
+    <a class="btn btn-verde" href="/api/transacoes/nova/">➕ Nova Transação</a>
+    <a class="btn btn-cinza" href="/api/log/">📋 Ver Log de Lançamentos</a>
+    <a class="btn" href="/api/">🏠 Voltar pra tela inicial</a>
+{% endblock %}

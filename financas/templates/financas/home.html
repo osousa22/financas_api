@@ -1,0 +1,18 @@
+{% extends 'financas/base.html' %}
+
+{% block title %}Minhas Finanças{% endblock %}
+
+{% block content %}
+    <h1>💰 Minhas Finanças</h1>
+    <p>Organize hoje, conquiste amanhã</p>
+
+    <a class="btn" href="/api/transacoes/nova/">➕ Nova Transação</a>
+    <a class="btn" href="/api/transacoes/">👀 Ver Transações</a>
+    <a class="btn" href="{% url 'listar_agendamentos' %}">📅 Ver Agendamentos</a>
+    <a class="btn" href="{% url 'saldo_page' %}">💰 Meu Saldo Atual e Previsto</a>
+    <a class="btn" href="{% url 'criar_metas' %}">🎯 Criar Metas</a>
+    <a class="btn" href="{% url 'listar_metas' %}">📋 Listar Metas</a>
+
+    <p class="frase">"Cada real guardado hoje é um passo pra tua liberdade amanhã."</p>
+    <p class="frase">"Você não precisa ser rico pra começar, mas precisa começar pra ficar rico."</p>
+{% endblock %}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Log</title>
+<style>body{font-family:Arial;background:#f0f2f5;padding:40px;text-align:center}.card{background:white;padding:30px;border-radius:12px;max-width:800px;margin:auto}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}.btn{display:inline-block;margin-top:20px;padding:12px 20px;background:#007bff;color:white;text-decoration:none;border-radius:8px}</style>
+</head>
+<body><div class="card">
+<h1>📋 Log de Lançamentos</h1>
+<p>Quem fez, o que fez e quando</p>
+<table><tr><th>Data/Hora</th><th>Usuário</th><th>Ação</th><th>Descrição</th><th>Valor</th><th>Detalhes</th></tr>
+{% for l in logs %}
+<tr><td>{{ l.data_hora }}</td><td>{% if l.usuario %}{{ l.usuario.username }}{% else %}Sem login{% endif %}</td><td>{{ l.acao }}</td><td>{{ l.descricao }}</td><td>R$ {{ l.valor }}</td><td>{{ l.detalhes }}</td></tr>
+{% empty %}
+<tr><td colspan="6">Nenhum registro ainda.</td></tr>
+{% endfor %}
+</table>
+<a class="btn" href="/api/transacoes/">⬅️ Voltar pro relatório</a>
+</div></body></html>

@@ -1,0 +1,26 @@
+{% extends 'financas/base.html' %}
+{% load format_br %}
+
+{% block title %}Minhas Metas{% endblock %}
+
+{% block content %}
+    <h2>🎯 Minhas Metas</h2>
+
+    {% for m in metas %}
+    <div class="meta">
+        <strong>{{ m.descricao }}</strong> - R$ {{ m.valor_atual|brl }} de R$ {{ m.valor_objetivo|brl }}
+        <div class="barra-fundo"><div class="barra" style="width: {{ m.progresso }}%"></div></div>
+        <small>{{ m.progresso }}% - {% if m.data_limite %}Até {{ m.data_limite|date:"d/m/Y" }}{% else %}Sem prazo{% endif %}</small>
+        <br><br>
+        <a class="btn-editar" href="{% url 'editar_metas' m.pk %}">Editar</a>
+        <a class="btn-excluir" href="{% url 'excluir_metas' m.pk %}">Excluir</a>
+        <a class="btn-adicionar" style="display: inline-block; padding: 6px 12px; border-radius: 6px; color: white; text-decoration: none; font-size: 14px;" href="{% url 'adicionar_valor_metas' m.pk %}">Adicionar</a>
+    </div>
+    {% empty %}
+        <p>Nenhuma meta ainda.</p>
+    {% endfor %}
+
+    <a class="btn-novo" href="{% url 'criar_metas' %}">➕ Nova Meta</a>
+    <br><br>
+    <a class="voltar" href="/api/">🏠 Voltar pra tela inicial</a>
+{% endblock %}

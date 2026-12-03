@@ -1,0 +1,26 @@
+{% extends 'financas/base.html' %}
+
+{% block title %}Nova Transação{% endblock %}
+
+{% block content %}
+    <h1>➕ Nova Transação</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="msg-sucesso">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <p>Registre aqui e mantenha seu controle em dia!</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input class="btn" type="submit" value="Salvar Transação">
+    </form>
+
+    <br>
+    <a href="/api/transacoes/">👀 Ver Relatório</a>
+    <br>
+    <a class="voltar" href="/api/">🏠 Voltar pra tela inicial</a>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'financas/base.html' %}
+
+{% block title %}Excluir Meta{% endblock %}
+
+{% block content %}
+    <h2>⚠️ Excluir Meta</h2>
+    <p>Tem certeza que deseja excluir?</p>
+    <p><strong>{{ meta.descricao }}</strong></p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn" style="background: #DC3545;">Sim, Excluir</button>
+    </form>
+
+    <a class="voltar" href="{% url 'listar_metas' %}">🏠 Cancelar e voltar</a>
+{% endblock %}

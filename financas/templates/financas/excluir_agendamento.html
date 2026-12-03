@@ -1,0 +1,16 @@
+{% extends 'financas/base.html' %}
+
+{% block title %}Excluir Agendamento{% endblock %}
+
+{% block content %}
+    <h2>⚠️ Excluir Agendamento</h2>
+    <p>Tem certeza que deseja excluir?</p>
+    <p><strong>{{ agendamento.descricao }} - R$ {{ agendamento.valor }}</strong></p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn" style="background: #DC3545;">Sim, Excluir</button>
+    </form>
+
+    <a class="voltar" href="{% url 'listar_agendamentos' %}">🏠 Cancelar e voltar</a>
+{% endblock %}

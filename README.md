@@ -36,3 +36,18 @@ python manage.py migrate
 
 # 4. Rodar o servidor
 python manage.py runserver
+
+Depois abre no navegador: http://127.0.0.1:8000/api/
+
+📁 Estrutura
+
+financas/
+├── templates/financas/
+│   ├── base.html
+│   ├── home.html
+│   ├── relatorio.html
+│   ├── saldo.html
+│   └── ...
+├── models.py
+├── views.py
+└── urls.py
